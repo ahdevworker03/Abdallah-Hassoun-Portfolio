@@ -5,7 +5,7 @@
 - `main` is the production-approved source. Never implement directly on `main`.
 - Development happens on a dedicated working branch created from the approved base.
 - The current portfolio modernization initiative uses `chore/portfolio-modernization`.
-- Local execution agents use isolated Git worktrees when applicable. Isolated Codex Cloud agents use dedicated branches in their existing environment without creating unnecessary additional worktrees.
+- Local implementation must use an isolated Git worktree. Isolated Codex Cloud agents use dedicated branches in their existing environment without creating unnecessary additional worktrees.
 - Keep each branch limited to one coherent task or milestone.
 
 Before repository changes, inspect the current branch, status, and relevant history. Preserve all existing user changes. Confirm the requested base and branch before switching or creating a branch; never switch branches against explicit task instructions.

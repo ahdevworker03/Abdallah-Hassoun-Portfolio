@@ -16,7 +16,7 @@ Always read [project.md](docs/rules/project.md) and [core-behavior.md](docs/rule
 | Git or branch operations | git.md, safety.md |
 | Deployment configuration or deployment | git.md, safety.md, testing.md, and relevant project documentation |
 
-For every change, follow [development-workflow.md](docs/rules/development-workflow.md). For actions involving Git, also follow [git.md](docs/rules/git.md). If a task spans areas, combine the relevant rules without re-reading unrelated materials.
+Before implementing any change, read [git.md](docs/rules/git.md) along with [development-workflow.md](docs/rules/development-workflow.md), regardless of whether the task appears to involve Git. For actions involving Git, also follow [safety.md](docs/rules/safety.md). If a task spans areas, combine the relevant rules without re-reading unrelated materials.
 
 ## Instruction Priority
 

@@ -4,6 +4,7 @@
 
 - Prefer simple, readable implementations consistent with the documented architecture and existing patterns.
 - Keep components, hooks, and modules focused. Respect existing folder and responsibility boundaries.
+- Keep data close to where it is used, while preserving the established separation of shared portfolio content in `src/data/`.
 - Reuse existing code where it provides clear value. Avoid premature abstractions, unnecessary Context or state-management libraries, and speculative optimization.
 - Follow the repository's existing naming conventions and use names that express purpose.
 - Add comments for intent, constraints, assumptions, or non-obvious behavior, not to restate clear code.
