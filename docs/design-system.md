@@ -1,534 +1,99 @@
-# Design System
+# Portfolio Design System
 
-> **Source of truth:** This document is derived entirely from `tailwind.config.js`, `src/index.css`, and the component files in `src/components/`. Every rule below is verifiable against the running code.
+The approved visual reference is `Abdallah-Hassoun-Portfolio-Final.html`. This specification describes the prototype’s design and interactions for implementation. CSS selectors and SVG IDs below refer to that file.
 
-## Brand Identity
+## Visual identity
 
-There is no explicit brand name or logo system. The visual identity is implicit and expressed entirely through the color, typography, and motion choices described below. The dominant impression is **warm minimalism on a dark canvas** — the deep brown-black background is offset by a glowing orange primary and a softer gold accent.
+The brand mark identifies the design as **Quiet Ambition (Q1 / C5)**. Deep forest and warm ivory alternate across the page, with indigo accents on light surfaces. Use regular-weight display type, generous spacing, and subtle curves between contrasting surfaces. Concentrate detailed textures in the emblem and project artwork. The project illustrations depict the work through a route map, message bubbles, and layered editorial pages.
 
-## Brand Philosophy (Inferred)
+## Color and surfaces
 
-- **Warmth over cold tech** — The palette uses warm tones (orange, amber, brown) rather than the cool blues common in tech portfolios.
-- **Depth through light** — Gradients, glass effects, and glow shadows simulate physical lighting on a flat surface.
-- **Restrained motion** — Animations are few, short, and meaningful (scroll reveal, hover lift, button pulse). Motion respects `prefers-reduced-motion`.
+| Prototype token | Value | Role |
+| --- | --- | --- |
+| `--forest` | `#19382c` | Root background, text on light surfaces, mark foreground |
+| `--ivory` | `#e9e2d1` | Text on dark surfaces, light sections, primary buttons, mark background |
+| `--paper` | `#f5f1e8` | Project card surface and form field text |
+| `--indigo` | `#302a60` | Project links, hovered disclosures, certificates, focus on light sections |
+| `--muted` | `#425e50` | Light section paragraphs, metadata, descriptions, course status |
+| `--pale` | `#d4d9c9` | Dark section paragraphs, metadata and address text |
+| `--line` | `#e9e2d13d` | Dividers on dark surfaces |
+| `.light --line` | `#19382c38` | Dividers on light surfaces |
 
-## Color Palette
+Body background is `#133226`, sticky header is `#15372b`, and hero lead text is `#e1e5d8`. Dark surface focus is `#d6cfff`. Card borders are `#19382c1a`, tag borders `#aab4a2`, field backgrounds `#ffffff08`, field borders `#90a698`, and textarea placeholder text `#c0cdc1`.
 
-All color values are defined as CSS custom properties on `:root` in `src/index.css` and mapped to Tailwind semantic names in `tailwind.config.js`.
+### Background layers
 
-### Semantic Tokens
-
-| Token                  | CSS Variable                 | Hex / RGBA                          | Tailwind Utility             | Usage                                          |
-| ---------------------- | ---------------------------- | ----------------------------------- | ---------------------------- | ---------------------------------------------- |
-| Background             | `--color-background`         | `#110a07`                           | `bg-background`              | Page background, section backgrounds           |
-| Surface                | `--color-surface`            | `#27170f`                           | `bg-surface`                 | Cards, navbar, footer, input backgrounds       |
-| Primary                | `--color-primary`            | `#f1841c`                           | `bg-primary` `text-primary`  | CTAs, active links, focus rings                |
-| Primary Soft           | `--color-primary-soft`       | `rgba(241, 132, 28, 0.15)`          | `bg-primary-soft`            | Hero glow, card hover overlay, border accents  |
-| Primary Hover          | `--color-primary-hover`      | `#d47310`                           | `bg-primary-hover`           | Button hover (primary variant)                 |
-| On Primary             | `--color-on-primary`         | `#2d1f14`                           | `text-on-primary`            | Text on solid primary backgrounds              |
-| Accent                 | `--color-accent`             | `#cc8842`                           | `text-accent` `bg-accent`    | Pill badges, category icons, GitHub links      |
-| Accent Soft            | `--color-accent-soft`        | `rgba(204, 136, 66, 0.15)`          | `bg-accent-soft`             | Pill backgrounds, success/sectional alerts     |
-| Text Primary           | `--color-text-primary`       | `#ffffff`                           | `text-text-primary`          | Headings, nav links, body text                 |
-| Text Secondary         | `--color-text-secondary`     | `#a3927e`                           | `text-text-secondary`        | Subtle text, taglines, descriptions, footnotes |
-| Border                 | `--color-border`             | `rgba(255, 255, 255, 0.06)`         | `border-border`              | Card borders, navbar bottom, hr, input borders |
-| Focus Ring             | `--color-focus-ring`         | `rgba(241, 132, 28, 0.3)`           | `ring-focus-ring`            | Input focus ring                               |
-| Glass BG               | `--color-glass-bg`           | `rgba(39, 23, 15, 0.7)`             | `bg-glass-bg`                | Navbar background (80% opaque in `.glass-bg`)  |
-| Glass Border           | `--color-glass-border`       | `rgba(255, 255, 255, 0.06)`         | `border-glass-border`        | Section bottom borders (shared with `--border`)|
-| Glass Shadow           | `--color-glass-shadow`       | `rgba(0, 0, 0, 0.2)`                | `shadow-glass-shadow`        | Reserved for glass surface shadows             |
-
-### Raw Color Values (non‑semantic)
-
-These are used directly in `index.css` utility classes and are not exposed as Tailwind tokens:
-
-| Context       | Value      | Used In                          |
-| ------------- | ---------- | -------------------------------- |
-| Error text    | `#ef4444`  | Form validation error messages   |
-| Error bg      | `rgba(...)`| `bg-red-900/20` for error alerts |
-| Warning bg    | `rgba(...)`| `bg-amber-900/20` for config warnings |
-| Warning text  | `#fb923c`  | `text-amber-400` for config warnings |
-| Gradient end  | `#e8a34a`  | End point of `.gradient-text`    |
-
-### Theme
-
-There is exactly **one theme** — a dark palette. There is no `.dark` class, no light mode, and no theme-switching mechanism. The values in `:root` are constant.
+- Hero desktop, front to back: `radial-gradient(ellipse 55% 480px at 50% 140px,#38634e 0%,#224936 50%,transparent 100%)` over `linear-gradient(115deg,#112d23,#19382c 58%,#102b22)`.
+- Hero at `≤770px`: `radial-gradient(ellipse 90% 390px at 50% 118px,#345f4a,transparent)` over `#133226`.
+- About and Experience wrapper: `radial-gradient(ellipse 30% 52% at 65% 45%,#224938,transparent 100%)`.
+- Projects and the shared Skills/Education surface use solid ivory. Their upper and lower curves use the same fill. Texture comes from the SVG linework, maps, orbits, and dot pattern described below.
 
 ## Typography
 
-Two Google Fonts are loaded via `<link>` in `index.html`:
-
-| Role       | Font      | Weights Loaded   | CSS `font-family` Declaration              |
-| ---------- | --------- | ---------------- | ------------------------------------------ |
-| Heading    | Sora      | 400, 600, 700    | `font-family: "Sora", sans-serif`          |
-| Body       | DM Sans   | 400, 500, 700    | `font-family: "DM Sans", sans-serif`       |
-
-### Tailwind Font Aliases
-
-```js
-// tailwind.config.js
-fontFamily: {
-  heading: ["Sora", "sans-serif"],
-  body:    ["DM Sans", "sans-serif"],
-}
-```
-
-Usage: `font-heading` or `font-body`.
-
-### Observed Type Scale
-
-| Context               | Tailwind Classes                         | Computed Size | Weight        |
-| --------------------- | ---------------------------------------- | ------------- | ------------- |
-| Hero name (desktop)   | `font-heading text-7xl font-bold`        | `4.5rem`      | 700           |
-| Hero name (mobile)    | `font-heading text-5xl font-bold`        | `3rem`        | 700           |
-| Section heading (desktop) | `font-heading text-4xl font-semibold` | `2.25rem`     | 600           |
-| Section heading (mobile)  | `font-heading text-3xl font-semibold` | `1.875rem`    | 600           |
-| Card title            | `font-heading text-lg font-medium`       | `1.125rem`    | 500           |
-| Category heading      | `font-heading text-[0.8rem] font-semibold uppercase` | `0.8rem` | 600     |
-| Body text             | `text-base`                              | `1rem`        | 400 (default) |
-| Tagline               | `text-lg font-medium`                    | `1.125rem`    | 500           |
-| Small text            | `text-sm`                                | `0.875rem`    | varies        |
-| Tech tag pill         | `text-xs font-semibold`                  | `0.75rem`     | 600           |
-| Error/alert messages  | `text-sm`                                | `0.875rem`    | 400 (default) |
-| Social icon links (footer) | `text-[1.25rem]`                    | `1.25rem`     | —             |
-| Scroll-to-top icon    | `text-[1.1rem]`                          | `1.1rem`      | —             |
-
-### Line Heights
-
-- `leading-tight` — section headings, hero name
-- `leading-relaxed` — body paragraphs, descriptions, tagline
-
-### Letter Spacing
-
-- `tracking-tighter` — hero name
-- `tracking-widest` — "Hi, I'm" pre-heading
-- `tracking-[0.1em]` — category names in skills section
-
-## Spacing Scale
-
-The project uses Tailwind's default spacing scale (multiples of `0.25rem`). The most frequently observed values:
-
-| Class         | Value     | Common Use                                |
-| ------------- | --------- | ----------------------------------------- |
-| `gap-2`       | `0.5rem`  | Small icon-text gaps                      |
-| `gap-3`       | `0.75rem` | Card header icon + title                  |
-| `gap-4`       | `1rem`    | Section layout gaps, button groups        |
-| `gap-5`       | `1.25rem` | Mobile nav items, form field spacing      |
-| `gap-6`       | `1.5rem`  | Section grid gaps, card inner gaps        |
-| `p-0`         | `0`       | List reset                                |
-| `p-6`         | `1.5rem`  | Card padding, mobile nav container        |
-| `p-8`         | `2rem`    | Card padding (ProjectCard)                |
-| `px-4`        | `1rem`    | Horizontal page padding (mobile)          |
-| `px-6`        | `1.5rem`  | Alert padding                             |
-| `px-7`        | `1.75rem` | Button horizontal padding                 |
-| `px-[0.8rem]` | `0.8rem`  | Tech tag horizontal padding               |
-| `px-[0.85rem]`| `0.85rem` | Skill pill horizontal padding             |
-| `py-3`        | `0.75rem` | Button/footer vertical padding            |
-| `py-4`        | `1rem`    | Alert vertical padding                    |
-| `py-8`        | `2rem`    | Footer vertical padding                   |
-| `py-20`       | `5rem`    | Section vertical padding (all sections)   |
-| `mb-2`        | `0.5rem`  | "Hi, I'm" spacing                         |
-| `mb-4`        | `1rem`    | Section heading bottom margin             |
-| `mb-5`        | `1.25rem` | Tagline bottom margin                     |
-| `mb-6`        | `1.5rem`  | Hero name bottom margin                   |
-| `mb-8`        | `2rem`    | Hero description bottom margin            |
-| `mb-10`       | `2.5rem`  | Section heading bottom margin (skills/projects) |
-
-## Border Radius
-
-| Class           | Value     | Used In                                        |
-| --------------- | --------- | ---------------------------------------------- |
-| `rounded-sm`    | `0.125rem`| Hamburger menu bar spans                       |
-| `rounded-md`    | `0.375rem`| Buttons, inputs, form submit, alert containers |
-| `rounded-lg`    | `0.5rem`  | Tech tag pills, ErrorBoundary reload button    |
-| `rounded-2xl`   | `1rem`    | Cards (ProjectCard, skill category cards)      |
-| `rounded-full`  | `9999px`  | SkillPill, ScrollToTop button, profile photo   |
-
-## Border Widths
-
-| Class       | Value   | Used In                                              |
-| ----------- | ------- | ---------------------------------------------------- |
-| `border`    | `1px`   | Cards, inputs, secondary/cv buttons, footer, sections|
-| `border-2`  | `2px`   | Primary button, form submit button                   |
-| `border-[3px]` | `3px` | Profile photo frame                                |
-| `border-t`  | `1px`   | Footer top border                                    |
-| `border-b`  | `1px`   | Navbar bottom border (when scrolled)                 |
-
-## Shadows
-
-| Shadow               | Definition                                              | Used In                                              |
-| -------------------- | ------------------------------------------------------- | ---------------------------------------------------- |
-| `shadow-sm`          | Tailwind default                                        | Cards (base state), scrolled navbar                  |
-| `shadow-md`          | Tailwind default                                        | Mobile nav dropdown                                  |
-| `shadow-lg`          | Tailwind default                                        | Buttons on hover, ScrollToTop button, profile photo  |
-| `shadow-xl`          | Tailwind default                                        | ScrollToTop button on hover                          |
-| `shadow-glow`        | `0 0 20px var(--color-primary-soft)` (custom)           | ProjectCard on hover, SkillPill on hover             |
-| `shadow-primary/25`  | `shadow-lg` tinted with primary at 25% opacity          | Primary button hover                                 |
-| `shadow-primary/20`  | `shadow-lg` tinted with primary at 20% opacity          | Secondary button hover                               |
-| `shadow-text-secondary/15` | `shadow-lg` tinted with text-secondary at 15%     | CV button hover                                      |
-
-## Glass Effects
-
-Two glass utilities are defined in `src/index.css`:
-
-| Utility        | CSS                                                              | Used In                 |
-| -------------- | ---------------------------------------------------------------- | ----------------------- |
-| `.glass-bg`    | `background: rgba(39, 23, 15, 0.8); backdrop-filter: blur(12px);` | Navbar                  |
-| `.glass-section` | `background: rgba(17, 10, 7, 0.6); backdrop-filter: blur(16px); border-bottom: 1px solid var(--color-border);` | About, Contact sections |
-
-Key characteristics:
-- Both use dark, semi-transparent backgrounds over the gradient body
-- `backdrop-filter: blur()` creates the frosted-glass effect
-- `.glass-section` adds a faint bottom border to visually separate sections
-
-## Motion Principles
-
-### Transition Durations
-
-| Duration    | Used In                                                        |
-| ----------- | -------------------------------------------------------------- |
-| `200ms`     | Button hover, link color changes, scroll-spy active state, input focus, scale transforms, icon/link hover |
-| `300ms`     | Navbar height change, mobile menu open/close, card hover lift, pill hover, ScrollToTop visibility, section transitions |
-| `500ms`     | Card hover overlay fade-in                                     |
-| `800ms`     | Scroll reveal animation (opacity + translateY)                 |
-
-### Timing Functions
-
-| Function         | Cubic Bezier                                   | Used In                                                   |
-| ---------------- | ---------------------------------------------- | --------------------------------------------------------- |
-| `ease-smooth`    | `cubic-bezier(0.4, 0, 0.2, 1)` (custom alias) | Card hover, mobile menu, pill hover, ScrollToTop, hamburger animation |
-| `ease-reveal`    | `cubic-bezier(0.21, 1.02, 0.47, 0.98)` (custom alias) | Scroll reveal `.reveal` class                      |
-| `ease` (default) | `cubic-bezier(0.25, 0.1, 0.25, 1)`            | CV button pulse keyframe                                |
-| `duration-200`   | (default `ease`)                                | Button hover, link color changes, icon hover           |
-
-### Keyframe Animations
-
-Only one custom keyframe exists:
-
-```css
-@keyframes cv-pulse {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.06); }
-  100% { transform: scale(1); }
-}
-```
-
-Applied to `.btn-cv:active` with a 0.35s duration. Disabled when `prefers-reduced-motion: reduce`.
-
-### Scroll Reveal
-
-The `.reveal` class (defined in `src/index.css`) provides a consistent scroll-triggered fade-in:
-
-```css
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 800ms cubic-bezier(0.21, 1.02, 0.47, 0.98),
-    transform 800ms cubic-bezier(0.21, 1.02, 0.47, 0.98);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-```
-
-Triggered by the `useScrollReveal` hook (IntersectionObserver, threshold `0.2`). Applied to the `About`, `Skills`, `Projects`, and `Contact` sections.
-
-### Reduced Motion
-
-A global `prefers-reduced-motion` media query in `index.css` disables all animations and transitions:
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-```
-
-## Accessibility
-
-### Focus Styles
-
-A global `:focus-visible` rule is defined in `index.css` for all elements:
-
-```css
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-```
-
-Form inputs additionally use `focus:border-primary focus:ring-2 focus:ring-focus-ring` (`--color-focus-ring`) when not in an error state.
-
-### Contrast
-
-- Light text (`#ffffff` / `#a3927e`) on dark backgrounds (`#110a07` / `#27170f`)
-- Orange `#f1841c` on dark brown `#2d1f14` for primary button text meets contrast requirements
-- Error text in `red-500` (`#ef4444`) on dark backgrounds
-- Warning text in `amber-400` (`#fb923c`) on dark backgrounds
-
-### ARIA
-
-Observed ARIA usage across components:
-
-| Attribute              | Component         | Purpose                               |
-| ---------------------- | ----------------- | ------------------------------------- |
-| `aria-current="page"`  | Navbar links      | Marks active section link             |
-| `aria-expanded`        | Navbar hamburger  | Mobile menu open state                |
-| `aria-label`           | Hamburger, social links, ScrollToTop | Descriptive labels for icon-only controls |
-| `aria-hidden`          | Navbar nav list   | Hides mobile nav when closed          |
-| `aria-invalid`         | Form inputs       | Marks invalid fields after touch      |
-| `role="alert"`         | Error/status messages | Announces validation or status changes |
-
-### Semantic HTML
-
-- Skip-to-content link as first tabbable element (`href="#main-content"`)
-- Landmark elements: `<nav>`, `<main>`, `<footer>`, `<section>`, `<article>`, `<form>`
-- `<h1>`–`<h3>` hierarchy respected
-- `label` elements properly associated with `htmlFor`/`id`
-- Icon-only links use `aria-label`
-- Tech tags use `<li>` inside `<ul>` for proper list semantics
-
-## Core UI Elements
-
-### Buttons
-
-**Component:** `src/components/ui/Button.tsx`
-
-The `Button` component renders an `<a>` element styled as a button. It has three variants:
-
-**Shared base styles (all variants):**
-```
-inline-block rounded-md px-7 py-3 font-body text-base font-medium no-underline
-transition-all duration-200 hover:scale-[1.02]
-```
-
-**Variant-specific styles:**
-
-| Variant    | Default State                                              | Hover State                                              |
-| ---------- | ---------------------------------------------------------- | -------------------------------------------------------- |
-| `primary`  | `border-2 border-primary bg-primary text-on-primary`       | `hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/25` |
-| `secondary`| `border border-primary bg-transparent text-primary`        | `hover:bg-primary hover:text-on-primary hover:shadow-lg hover:shadow-primary/20` |
-| `cv`       | `border border-text-secondary bg-transparent text-text-secondary btn-cv` | `hover:bg-text-secondary hover:text-white hover:shadow-lg hover:shadow-text-secondary/15` |
-
-- The `btn-cv` class adds a pulse animation on `:active` (see Keyframe Animations section).
-- The submit button in the Contact form uses a standalone style (not the `Button` component) with `hover:brightness-110` instead of `hover:bg-primary-hover`, plus a `hover:scale-[1.02]` on an already `w-full` button.
-
-### Forms
-
-**Component:** `src/components/sections/Contact.tsx`
-
-**Input base style** (shared by text, email, and textarea):
-
-```tsx
-const inputBase =
-  "w-full rounded-md border bg-surface px-4 py-3 font-body text-base text-text-primary transition-colors duration-200 placeholder:text-text-secondary/50 disabled:cursor-not-allowed disabled:opacity-60"
-```
-
-**Default input state:** `border-border focus:border-primary focus:ring-2 focus:ring-focus-ring`
-**Error input state:** `border-red-500 focus:border-red-500` (applied when `touched && errors[field]`)
-
-- Labels use `text-sm font-medium text-text-primary` with `mb-1.5`.
-- Error messages use `text-sm text-red-500` with `role="alert"` and `mt-1`.
-- Placeholders use `placeholder:text-text-secondary/50`.
-- Disabled state applies `opacity-60` and `cursor-not-allowed`.
-- The form uses `noValidate` to suppress browser-native validation.
-- The submit button is a `<button>` (not the `Button` component) with `w-full` and `hover:brightness-110`.
-
-### Cards
-
-**Component:** `src/components/ui/ProjectCard.tsx`
-
-Project cards are `<article>` elements with:
-- `rounded-2xl border border-border bg-surface p-8 shadow-sm`
-- Flex column layout with `gap-4`
-- Hover: `hover:-translate-y-2 hover:border-primary-soft hover:shadow-glow` (300ms `ease-smooth`)
-- On hover, a gradient overlay fades in via `group-hover:opacity-100` with 500ms transition:
-  ```css
-  bg-gradient-to-t from-primary-soft/30 via-transparent to-transparent
-  ```
-- Title: `font-heading text-lg font-medium text-text-primary`
-- Description: `text-[0.95rem] leading-relaxed text-text-secondary`
-- Tech tags: `<li>` elements with `rounded-lg bg-accent-soft px-[0.8rem] py-[0.4rem] text-xs font-semibold text-accent`
-- GitHub link: `text-[0.9rem] font-medium text-accent` with `hover:text-primary hover:scale-[1.02]`
-
-**Skill category cards** (in Skills section) use a similar pattern:
-- `rounded-2xl border border-border bg-surface p-6 shadow-sm`
-- Flex column with `gap-3`
-- Icon in `text-lg text-accent`
-- Category heading: `font-heading text-[0.8rem] font-semibold uppercase tracking-[0.1em] text-text-secondary`
-- Divider `<hr>` with `border-border`
-
-### Pills / Badges
-
-**Component:** `src/components/ui/SkillPill.tsx`
-
-```css
-inline-block max-w-[calc(100%-1.5rem)] break-words cursor-default
-rounded-full border border-accent/25 bg-accent-soft
-px-[0.85rem] py-[0.35rem] font-body text-sm font-medium text-accent
-transition-all duration-300 ease-smooth
-hover:scale-105 hover:bg-accent hover:text-white hover:shadow-glow
-```
-
-Pills have a two-state visual:
-- **Default:** Transparent background with accent border/color
-- **Hover:** Solid accent fill with white text and glow shadow
-
-Tech tags in ProjectCard are similar (rounded-lg, smaller text-xs) but with no hover effect.
-
-### Navigation
-
-**Component:** `src/components/layout/Navbar.tsx`
-
-**Desktop (lg+):**
-- Horizontal row layout: `lg:flex lg:flex-row lg:gap-8`
-- Links: `text-[0.95rem] no-underline transition-all duration-200 hover:text-primary hover:tracking-wide`
-- Active link: `font-semibold text-primary` with `aria-current="page"`
-- Logo: `font-heading text-[1.2rem] font-bold text-primary`
-- Background: `.glass-bg` (`rgba(39, 23, 15, 0.8)` + `backdrop-filter: blur(12px)`)
-- When scrolled (`useScrolledNav` returns true): height shrinks from `h-[72px]` to `h-16`, adds `border-b border-border/5 shadow-sm`
-
-**Mobile (< lg):**
-- Hamburger button (three `<span>` bars, animates to X when open). Uses `rounded-sm` bars of `h-[2px] w-6`.
-- Menu slides down as a `absolute` full-width column with `bg-surface p-6 shadow-md`.
-- Transitions: `opacity` + `translateY` with 300ms `ease-smooth`.
-- Closes on outside click (`mousedown` listener) or Escape key.
-- Non-active links have `tabIndex={-1}` when menu is closed.
-- `aria-hidden` on the `<ul>` reflects visibility.
-
-### Icons
-
-- **Library:** Font Awesome 6.5.1 (Free) loaded via CDN `<link>` in `index.html`.
-- **Usage pattern:** `<i className="fa-brands fa-github" />` or `<i className="fa-solid fa-code" />`
-- **Icon categories observed:**
-  - `fa-brands fa-github`, `fa-linkedin`, `fa-instagram` — social links
-  - `fa-solid fa-code` — Languages category
-  - `fa-solid fa-globe` — Web category
-  - `fa-solid fa-screwdriver-wrench` — Tools category
-  - `fa-solid fa-lightbulb` — Concepts category
-  - `fa-solid fa-tag` — fallback category icon
-- **Styling:** Icons use Tailwind text color/size utilities (`text-lg`, `text-[1.2rem]`, `text-accent`, `text-text-secondary`). No custom icon styling beyond color and size.
-
-### Hover States (Consistent Patterns)
-
-All interactive elements follow one of these hover patterns:
-
-| Pattern                  | Applied To                                                   |
-| ------------------------ | ------------------------------------------------------------ |
-| `hover:scale-[1.02]`     | All Button variants, submit button, GitHub link              |
-| `hover:scale-105`        | SkillPill                                                    |
-| `hover:scale-110`        | ScrollToTop button, social icon links, footer social icons   |
-| `hover:-translate-y-2`   | ProjectCard                                                  |
-| `hover:text-primary`     | Navbar links, footer nav links, footer social icons, social icon links in Hero |
-| `hover:bg-primary`       | Secondary Button (switches to solid)                         |
-| `hover:bg-primary-hover` | Primary Button                                               |
-| `hover:shadow-lg`        | All Button variants                                          |
-| `hover:shadow-glow`      | ProjectCard, SkillPill                                       |
-| `hover:brightness-110`   | Contact form submit button                                   |
-| `hover:opacity-90`       | ErrorBoundary reload button                                  |
-| `hover:border-primary-soft` | ProjectCard                                              |
-| `hover:tracking-wide`    | Navbar links                                                 |
-
-## Gradients
-
-Two gradient utilities are defined in `src/index.css`:
-
-### `.gradient-text`
-
-```css
-background: linear-gradient(135deg, #f1841c, #e8a34a);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-```
-
-Used on the hero name `<h1>`. Creates a warm orange-to-gold text gradient.
-
-### `.gradient-hero`
-
-```css
-background: radial-gradient(
-  ellipse 80% 60% at 50% -20%,
-  var(--color-primary-soft) 0%,
-  transparent 70%
-);
-```
-
-Used on the hero `<section>`. Creates a soft orange glow emanating from the top-center.
-
-### Body Gradient
-
-```css
-body {
-  background: linear-gradient(180deg, var(--color-background) 0%, var(--color-surface) 100%);
-}
-```
-
-A subtle top-to-bottom dark gradient applied to the page body.
-
-### Card Hover Overlay
-
-```css
-bg-gradient-to-t from-primary-soft/30 via-transparent to-transparent
-```
-
-A Tailwind gradient that fades from primary-soft at the bottom to transparent. Only visible on ProjectCard hover.
-
-## Component Styling Rules
-
-### Composition Over Inheritance
-
-- All styling is applied directly as Tailwind utility classes in JSX. No CSS inheritance chains or `@apply` directives are used.
-- Utility classes are composed inline, not extracted into reusable CSS classes (except for effects that Tailwind cannot express: `.glass-bg`, `.gradient-text`, `.reveal`, `.btn-cv`).
-
-### Tailwind First, Custom CSS When Necessary
-
-Custom CSS is used only for:
-- CSS custom property definitions (`:root`)
-- Backdrop-filter glass effects (not expressible as Tailwind utilities in v3)
-- Gradient text (not natively supported by Tailwind)
-- Keyframe animations
-- Scroll reveal classes (require class-based JS hook)
-- Global `:focus-visible` style
-- `prefers-reduced-motion` media query
-
-### Consistent Layout Container
-
-The project uses a `max-w-container` custom value of `1000px` (set in `tailwind.config.js`). This is applied via `mx-auto max-w-container` (or inline `mx-auto max-w-[...]`) on all section wrappers and the navbar inner div.
-
-### Section Patterns
-
-Every page section follows this structure:
-```
-<section id="..." className="reveal [glass-section|bg-background|bg-surface] py-20">
-  <div className="mx-auto max-w-container px-4 [md:px-8]">
-    <h2 className="font-heading text-3xl font-semibold ... md:text-4xl">
-      Section Title
-    </h2>
-    ...content...
-  </div>
-</section>
-```
-
-## Design Do's and Don'ts (Derived from Code)
-
-| Do                                                               | Don't                                                          |
-| ---------------------------------------------------------------- | -------------------------------------------------------------- |
-| Use `font-heading` for all headings and `font-body` for UI text  | Use raw `font-family` in component files                       |
-| Use semantic color tokens (`bg-primary`, `text-text-secondary`)  | Apply hex values directly in JSX                               |
-| Apply `reveal` class to sections for scroll-triggered animation  | Build custom scroll animations per component                   |
-| Use the `Button` component for all CTA links                     | Write raw `<a>` with button styles elsewhere                   |
-| Use `transition-all duration-200` for micro-interactions         | Animate unrelated properties together (use `transition-colors` when only color changes) |
-| Place interactive elements on `z-10` above card overlays         | Forget `pointer-events-none` on decorative overlays            |
-| Add `aria-label` to icon-only links and buttons                  | Leave icon-only controls without accessible labels             |
-| Respect `prefers-reduced-motion` for all animations              | Animate `width`, `height`, `top`, `left` (causes layout reflow)|
-
-## Edge Cases
-
-- **Formspree endpoint missing:** The contact form shows an amber warning and disables the submit button. All styling uses `bg-amber-900/20` and `text-amber-400`.
-- **Error state (form submission failure):** Shows `bg-red-900/20` alert with `text-red-400`.
-- **Success state:** Shows `bg-accent-soft` alert with `text-accent`.
-- **No JavaScript:** The page renders server-side via Vite's static build, but all interactive features (form submission, scroll reveal, scroll-to-top) require JavaScript.
+The prototype embeds normal Space Grotesk `400` and DM Sans `400` and `700` as TTF faces with `font-display: swap`. The heading stack is `"Space Grotesk","DM Sans",sans-serif`. The body stack is `"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`.
+
+| Element | Size | Line height and tracking |
+| --- | --- | --- |
+| Body | `1rem` | `1.62` |
+| Hero name | `clamp(3rem,8.2vw,6.65rem)` | `1.02`, `-.035em` |
+| Section heading | `clamp(2rem,3.7vw,3rem)` | `1.12`, `-.025em` |
+| Card and subsection heading | `clamp(1.35rem,2.1vw,1.66rem)` | `1.2`, `-.02em` |
+| Fourth-level heading | `1.12rem` | `1.12`, `-.02em` |
+| Hero lead | `clamp(1.03rem,1.52vw,1.25rem)` | `1.55`, balanced wrap, `55ch` max |
+| First prose paragraph when it is the first child | `clamp(1.2rem,1.85vw,1.5rem)` | `1.45`, `-.02em` |
+| Role and metadata | `.86rem` | Uppercase, `.13em`, `14px` bottom margin |
+
+Headings are weight `400` with balanced wrapping. Links and buttons generally use `.9rem`, menu and disclosure labels `.93rem`, tags `.8125rem`, course status and certificate links `.85rem`, and form hints `.875rem`. Skill terms use weight `700`.
+
+## Layout, spacing and curves
+
+- `.inner` is full width, centered, with a `1200px` maximum and inline padding `--gutter: clamp(20px,5vw,64px)`. Elements use border-box sizing.
+- `--pad: clamp(44px,5.3vw,72px)` controls section spacing. Story and Contact use `calc(var(--pad) + var(--rise))` vertically. Projects use `clamp(40px,4.7vw,68px)`. Skills adds `--pad` above and Education adds it below. Adjacent split sections use `--pad` as both margin and padding above a `1px` divider.
+- Standard split sections use `minmax(0,1fr) minmax(0,1.8fr)` with `clamp(32px,5vw,72px)` gap. Contact uses `1fr 1.35fr`.
+- Both ivory surfaces have full-width curves of height `--rise: clamp(16px,3vw,44px)`. The upper curve sits at `bottom: calc(100% - 2px)` with radius `50% 50% 0 0 / 100% 100% 0 0`. The lower sits at `top: calc(100% - 2px)` with radius `0 0 50% 50% / 0 0 100% 100%`. Both ignore pointer events.
+- Radius is `20px` on cards, `12px` on buttons and fields, `8px` on technology tags, and `50%` on the header mark. Paragraphs generally have a `14px` top margin.
+
+## Hero and brand artwork
+
+- Header mark: use the prototype’s inline `180 × 180` SVG, displayed at `36 × 36px` and clipped to a circle. It shows the forest monogram and dot on ivory, followed by the name with a `12px` gap. The link returns to the top and has the accessible name “Abdallah Hassoun.”
+- Hero: center the folded monogram, uppercase role, name, lead, projects and contact buttons, and CV link. Vertical padding is `clamp(30px,3.6vw,56px)` above and `clamp(56px,7vw,104px)` below. Lead margins are `22px auto 28px`. Actions wrap at a `12px` gap, and the action group and CV link use a `24px` gap.
+- Hero emblem: reuse the `280 × 150` SVG, decorative and hidden from assistive technology. Width is `clamp(188px,20vw,274px)`, limited to `100%`, with `16px` below. Its ivory construction lines use opacity `.28`, stroke width `.8`, and dash pattern `2 4` on the dashed guides. The circle has radius `70` and the ivory dot radius `7`.
+- Preserve the SVG geometry and its gradient endpoints: `face` `#fffbea → #cbc9a9` with `x2=.85, y2=1`; `fold` `#96b89c → #49745e` with `x2=.2, y2=1`; `edge` `#2c5842 → #0e2b21` with `x2=.7, y2=.8`. The small connector face uses `#aec5a8`.
+
+### Project illustrations
+
+All three covers use decorative SVGs with viewBox `0 0 560 276`. Reuse the prototype artwork.
+
+| Project | Gradient and texture |
+| --- | --- |
+| Markab | `maplight` radial `#5a5790 → #28244f`, `cx=.6, cy=.36, r=.76`. Map block pattern `138 × 105`, rotated `-23°`, ivory strokes at `.16` opacity. Route, pin and vehicle sit above the map. |
+| WhatsApp Outreach Dashboard | `msglight` radial `#497962 → #173b2e`, `cx=.42, cy=.45, r=.74`. Three elliptical orbits in `#b8d6bf` at `.32` opacity, rotated `-14°`. Front message bubble gradient `#fff9e9 → #d3d5bd` with `x2=.8, y2=1`, rear bubble fill `#17382d`. |
+| Content OS | `studio` radial `#83799e → #383659`, `cx=.58, cy=.35, r=.8`. `22 × 22` dot pattern, radius `1.1`, white at `.24` opacity. Layered pages use `#34315f`, `#1c4334` and `#f3eedf`. |
+
+## Components
+
+- **Navigation and footer** use a flex row with `space-between`, `20px` gap and `76px` minimum height. The header is sticky at `top: 0`, `z-index: 10`, with a `1px` bottom divider. Navigation gap is `clamp(16px,2.3vw,32px)` and anchor scroll padding is `82px`. Navigation links underline on hover and when marked current, at `6px` offset. The footer has a `1px` top rule, `14px` block padding and `22px` between social links.
+- **Buttons and text links** use `48px` minimum height for buttons, `12px 20px` padding, `1px` ivory border and `1.3` line height. Primary is ivory with forest text and `#fffdf5` on hover. Secondary is transparent with ivory text and `#ffffff15` on hover. The CV link has a decorative `16 × 16px` icon and `7px` gap. Regular navigation and utility links have a `44px` minimum height. Link and button color transitions take `.16s`.
+- **Project cards** use two equal columns with `24px` gap, `26px` top margin and top alignment. The final card spans both columns with a `1fr 1fr` cover/body split and centered alignment. Its cover fills the card height over `#383659`. Cards clip artwork within the radius, and body padding is `clamp(20px,2.5vw,30px)`. Tags wrap with `7px` gaps, `20px` block margins, and `4px 9px` padding. Native `details`/`summary` uses a top divider, `44px` minimum summary height and a `1.45rem` plus/minus indicator. The visually hidden project name distinguishes repeated “Project details” labels.
+- **Skills and education** use definition and course rows with `1px` top rules. Skill rows use `30% 1fr`, `18px` gap and `16px` block padding, with no leading rule. Course rows use `1fr auto`, `10px` gap and `6px` block padding. Certificate links are underlined.
+- **Contact** pairs text and a vertical address with a labeled form. The intro is limited to `36ch`. The address starts `22px` below and uses underlined `1rem` links. Name and Email share equal columns at a `16px` gap, while Message spans the form. Labels have an `18px` bottom margin. Fields use `1rem` type, `12px 14px` padding, a `1px` border and `7px` top margin. The textarea is five rows and resizes vertically. “Open email draft” uses the primary button, with a `role="status"` hint below.
+- **Form behavior** in the prototype requires a nonblank name (max `100`), a valid email (max `200`) and a message (`10–1500` characters, with a trimmed minimum check). Name and email use their respective autocomplete tokens. The action opens a prefilled email draft and updates the status hint with a direct email fallback.
+
+## Responsive behavior
+
+All breakpoints are inclusive max-width queries. Narrow layouts inherit the preceding overrides.
+
+| Width | Changes |
+| --- | --- |
+| `≤900px` | Header bar wraps with `66px` minimum height and zero gap. Use the menu toggle and two equal nav columns. The expanded nav scrolls at `65vh` max height and has `6px 0 14px` padding. Split sections and Contact stack at `26px` gap. Contact copy uses `55ch` max and address top margin drops to `12px`. |
+| `≤770px` | Hero uses the mobile gradient. Name becomes `clamp(3rem,10vw,4.75rem)`. Projects stack, including the final card whose cover returns to natural height. Hero action-group gap drops to `16px`. Footer wraps with `4px 24px` gaps and moves social links to a full-width last row. |
+| `≤570px` | Hero top padding is `28px`. Emblem is `166px` wide with `12px` below. Name uses `clamp(3.25rem,15vw,4.7rem)`, `8ch` max, line height `.99`. Role and metadata use `.78rem`. Lead uses `18px auto 24px` margins and `35ch` max. Action group and CV stack at `6px` gap, buttons have `13px` inline padding, and button gap is `9px`. Project grid top margin is `20px`. Fields and skill rows stack at `4px` gap. Course rows wrap with `0 16px` gaps and `6px` block padding on links and status. Footer social gap drops to `16px`. |
+| `≤355px` | Hero buttons stack at full width. Brand label uses `.9rem`. |
+
+## Mobile menu and accessibility
+
+- At `≤900px`, the Menu button controls `#navigation` via `aria-controls` and reflects the open state through `aria-expanded`. Closed mobile navigation is inert, and desktop navigation is visible with the toggle hidden. Crossing the breakpoint resets the menu state.
+- The shell transitions grid rows `0fr → 1fr` and opacity `0 → 1` over `.24s ease`, with visibility immediate on open and delayed by `.24s` on close. Nav padding transitions over `.24s ease`. The two `20 × 1.5px` toggle bars have `5px` vertical margins and translate by `±3.25px` and rotate by `±45deg` over `.24s ease`.
+- Close on outside click, nav link activation, Escape, or focus leaving the header. Escape returns focus to Menu. The current section gets `aria-current="location"` when its top reaches `115px` from the viewport top, with Contact selected within `2px` of the document bottom.
+- The skip link targets `#main` and appears on focus at `top: 10px`, `left: 12px`, with `10px` padding, ivory background and forest text. Links, buttons, summaries and fields use a `3px` focus-visible outline with `4px` offset. Use `#d6cfff` on dark surfaces and indigo inside light sections.
+- Preserve landmarks, labeled controls, native disclosures, the accessible names on the brand and navigation, and decorative SVGs excluded from the accessibility tree. With `prefers-reduced-motion: reduce`, scrolling is instant and transitions are disabled.
