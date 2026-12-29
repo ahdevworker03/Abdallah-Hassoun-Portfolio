@@ -52,6 +52,14 @@ src/
 
 Content is separated from UI in `src/data/`. Editing a project, skill, or nav link only requires changing the corresponding data file — no component edits needed.
 
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Design system](docs/design-system.md)
+- [Content guide](docs/content-guide.md)
+- [Roadmap](docs/roadmap.md) (proposed work; not authorization to implement)
+- [Repository agent rules](AGENTS.md)
+
 ## Getting Started
 
 ### Prerequisites
@@ -108,7 +116,7 @@ Copy `.env.example` to `.env` and set the value. The contact form will not work 
 
 ### Deployment
 
-The project is configured for Vercel deployment. Push to the `main` branch — Vercel auto-deploys using the settings in `vercel.json`.
+The repository includes Vercel configuration in `vercel.json` (`npm run build`, output directory `dist`, framework `vite`). Live deployment settings and behavior are not verified by this repository.
 
 Manual deploy:
 

@@ -14,11 +14,10 @@ The site is a static single-page application. `src/App.tsx` assembles layout, se
 
 - `AGENTS.md` routes agents to repository rules.
 - `docs/rules/` defines repository execution rules.
-- `docs/01-architecture.md` describes current architecture.
-- `docs/03-design-system.md` documents the current design implementation.
-- `docs/04-content-guide.md` describes content editing.
-- `docs/05-roadmap.md` records proposed future work; it does not authorize implementation by itself.
-- `docs/06-changelog.md` records project history.
+- `docs/architecture.md` describes current architecture.
+- `docs/design-system.md` documents the current design implementation.
+- `docs/content-guide.md` describes content editing.
+- `docs/roadmap.md` records proposed future work; it does not authorize implementation by itself.
 - `README.md`, `package.json`, lockfile, and configuration provide setup and tool facts.
 
 ## Engineering Principles

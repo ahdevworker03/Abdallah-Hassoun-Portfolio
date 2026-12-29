@@ -33,11 +33,10 @@ If an instruction conflicts with another, report the conflict and follow the hig
 ## Authoritative Sources
 
 - Current application behavior: implementation and configuration.
-- Architecture: [docs/01-architecture.md](docs/01-architecture.md).
-- Current design implementation: [docs/03-design-system.md](docs/03-design-system.md).
-- Content editing guidance: [docs/04-content-guide.md](docs/04-content-guide.md).
-- Approved future work: [docs/05-roadmap.md](docs/05-roadmap.md), subject to explicit task approval.
-- Change history: [docs/06-changelog.md](docs/06-changelog.md).
+- Architecture: [docs/architecture.md](docs/architecture.md).
+- Current design implementation: [docs/design-system.md](docs/design-system.md).
+- Content editing guidance: [docs/content-guide.md](docs/content-guide.md).
+- Proposed future work: [docs/roadmap.md](docs/roadmap.md), subject to explicit task approval.
 - Repository-wide agent policy: this file and the applicable modular rules under `docs/rules/`.
 
 When implementation and documentation disagree, establish current behavior from code and configuration, identify the stale or conflicting documentation, and ask for clarification if the approved requirement is materially unclear. Update documentation only within the authorized scope.
