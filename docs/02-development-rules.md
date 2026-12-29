@@ -1,5 +1,7 @@
 # Development Rules
 
+> **Superseded:** Upon owner approval, the repository-wide execution-agent rules in [AGENTS.md](../AGENTS.md) and [docs/rules/](rules/) become authoritative. This document is retained as the migration source and historical reference; do not use it as the active rules entry point after approval.
+
 These rules apply to all agent work on this project unless I explicitly override them.
 
 ## 1. General Rules
