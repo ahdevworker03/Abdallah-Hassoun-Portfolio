@@ -25,9 +25,9 @@ export default function ProjectCard({ project }: { project: Project }) {
                 Visit {project.title}
               </a>
             )}
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-              GitHub<span className="sr"> for {project.title}</span>
-            </a>
+            <span className="inline-flex min-h-11 items-center text-[.9rem] text-[var(--muted)]">
+              Source code is private
+            </span>
           </div>
         </details>
       </div>

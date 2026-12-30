@@ -1,7 +1,6 @@
 const experience = {
   title: "Freelance Software Developer — WhatsApp Outreach Dashboard",
   date: "2026 · Paid Client Project",
-  githubUrl: "https://github.com/ahdevworker03/whatsapp-business-automation",
   tech: [
     "React",
     "TypeScript",
@@ -35,14 +34,7 @@ export default function Experience() {
           <a className="story-link" href="#projects">
             View selected projects
           </a>
-          <a
-            className="story-link"
-            href={experience.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
+          <span className="story-link text-[var(--pale)]">Source code is private</span>
         </div>
       </div>
     </section>
