@@ -1044,15 +1044,34 @@ footer {
 /* Scroll reveal */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(15px);
+  translate: 0 15px;
   transition:
     opacity 0.55s var(--ease),
-    transform 0.55s var(--ease);
+    translate 0.55s var(--ease);
+}
+.project.reveal-pending {
+  transition:
+    opacity 0.55s var(--ease),
+    translate 0.55s var(--ease),
+    transform 0.28s var(--ease),
+    box-shadow 0.28s,
+    border-color 0.28s,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.capability.reveal-pending {
+  transition:
+    opacity 0.55s var(--ease),
+    translate 0.55s var(--ease),
+    transform 0.2s var(--ease),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 .reveal-pending.revealed,
 .reveal-pending:focus-within {
   opacity: 1;
-  transform: none;
+  translate: none;
 }
 
 /* Dark theme overrides */
@@ -1389,7 +1408,7 @@ footer {
   }
   .reveal-pending {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
   .project:hover,
   .capability:hover,

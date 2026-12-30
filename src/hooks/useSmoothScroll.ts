@@ -1,5 +1,16 @@
 import { useEffect } from "react"
 
+const CANCEL_KEYS = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+  "Tab",
+])
+
 export default function useSmoothScroll() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -12,15 +23,17 @@ export default function useSmoothScroll() {
       }
     }
 
-    const cancelEvents: Array<keyof WindowEventMap> = [
-      "wheel",
-      "touchstart",
-      "pointerdown",
-      "keydown",
-    ]
-    cancelEvents.forEach((eventName) =>
+    function handleKeyDown(event: KeyboardEvent) {
+      if (CANCEL_KEYS.has(event.key)) {
+        stopScroll()
+      }
+    }
+
+    const pointerCancelEvents: Array<keyof WindowEventMap> = ["wheel", "touchstart", "pointerdown"]
+    pointerCancelEvents.forEach((eventName) =>
       window.addEventListener(eventName, stopScroll, { passive: true }),
     )
+    window.addEventListener("keydown", handleKeyDown, { passive: true })
 
     function handleClick(event: MouseEvent) {
       if (
@@ -41,41 +54,52 @@ export default function useSmoothScroll() {
       event.preventDefault()
       stopScroll()
 
+      const hash = link.hash
+      const destination = target
+
+      try {
+        history.replaceState(null, "", hash)
+      } catch {
+        // Ignore restricted history state updates.
+      }
+      if (!destination.hasAttribute("tabindex")) {
+        destination.setAttribute("tabindex", "-1")
+      }
+      destination.focus({ preventScroll: true })
+
       const start = window.scrollY
       const headerHeight = document.querySelector("header")?.offsetHeight ?? 0
       const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
       const end =
-        target.id === "top"
+        destination.id === "top"
           ? 0
           : Math.max(
               0,
-              Math.min(maxScroll, start + target.getBoundingClientRect().top - headerHeight - 12),
+              Math.min(
+                maxScroll,
+                start + destination.getBoundingClientRect().top - headerHeight - 12,
+              ),
             )
       const distance = end - start
       const duration = motion.matches
         ? 0
         : Math.min(780, 270 + Math.sqrt(Math.abs(distance)) * 6)
-      const hash = link.hash
-      const destination = target
+
+      if (duration === 0 || Math.abs(distance) < 1) {
+        window.scrollTo(0, end)
+        return
+      }
+
       const startTime = performance.now()
 
       function tick(now: number) {
-        const t = duration ? Math.max(0, Math.min(1, (now - startTime) / duration)) : 1
+        const t = Math.max(0, Math.min(1, (now - startTime) / duration))
         window.scrollTo(0, start + distance * (t * t * (3 - 2 * t)))
         if (t < 1) {
           frame = requestAnimationFrame(tick)
           return
         }
         frame = 0
-        try {
-          history.replaceState(null, "", hash)
-        } catch {
-          // Ignore restricted history state updates.
-        }
-        if (!destination.hasAttribute("tabindex")) {
-          destination.setAttribute("tabindex", "-1")
-        }
-        destination.focus({ preventScroll: true })
       }
 
       frame = requestAnimationFrame(tick)
@@ -85,7 +109,8 @@ export default function useSmoothScroll() {
     return () => {
       stopScroll()
       document.removeEventListener("click", handleClick)
-      cancelEvents.forEach((eventName) => window.removeEventListener(eventName, stopScroll))
+      pointerCancelEvents.forEach((eventName) => window.removeEventListener(eventName, stopScroll))
+      window.removeEventListener("keydown", handleKeyDown)
     }
   }, [])
 }
