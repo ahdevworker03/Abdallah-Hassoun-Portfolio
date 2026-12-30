@@ -1,81 +1,45 @@
-import Button from "../ui/Button"
-
-const socialLinks = [
-  {
-    label: "GitHub",
-    url: "https://github.com/ahdevworker03",
-    icon: "fa-brands fa-github",
-  },
-  {
-    label: "LinkedIn",
-    url: "https://www.linkedin.com/in/ahdevworker03/",
-    icon: "fa-brands fa-linkedin",
-  },
-  {
-    label: "Instagram",
-    url: "https://www.instagram.com/abdallahhassoun.dev/",
-    icon: "fa-brands fa-instagram",
-  },
-]
-
-function Hero() {
+export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="flex min-h-screen items-center justify-center bg-background text-center gradient-hero"
-    >
-      <div className="mx-auto flex max-w-[680px] flex-col items-center px-4">
-        <img
-          src="/images/profile.jpg"
-          alt="Abdallah Hassoun"
-          width={120}
-          height={120}
-          className="mb-6 h-[120px] w-[120px] rounded-full border-[3px] border-primary-soft object-cover shadow-lg md:h-[140px] md:w-[140px]"
-        />
-        <p className="mb-2 text-sm uppercase tracking-widest text-text-secondary">Hi, I'm</p>
-        <h1 className="mb-6 font-heading text-5xl font-bold leading-tight tracking-tighter text-text-primary md:text-7xl gradient-text">
-          Abdallah Hassoun
-        </h1>
-        <p className="mb-5 text-lg font-medium leading-relaxed text-text-secondary">
-          Software Developer
-        </p>
-        <p className="mb-8 max-w-[560px] text-base leading-relaxed text-text-secondary">
-          I turn business workflows into maintainable software products, from full-stack applications
-          and automation systems to testing and deployment.
-        </p>
-        <div className="flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:justify-center">
-          <Button variant="primary" href="#projects" className="w-full max-w-[280px] md:w-auto">
-            View My Projects
-          </Button>
-          <Button variant="secondary" href="#contact" className="w-full max-w-[280px] md:w-auto">
-            Get In Touch
-          </Button>
-          <Button
-            variant="cv"
-            href="/CV File/Abdallah-Hassoun.pdf"
-            download="Abdallah-Hassoun-CV"
-            className="w-full max-w-[280px] md:w-auto"
-          >
-            Download CV
-          </Button>
-        </div>
-        <div className="mt-6 flex items-center gap-5">
-          {socialLinks.map((link) => (
+    <section className="hero" id="hero">
+      <div className="inner">
+        <img className="emblem" src="/emblem.svg" width="280" height="150" alt="" />
+        <p className="role">Software Developer</p>
+        <h1>Abdallah Hassoun</h1>
+        <div className="hero-information">
+          <p className="lead">
+            I turn business workflows into maintainable software products, from full-stack
+            applications and automation systems to testing and deployment.
+          </p>
+          <div>
+            <div className="actions">
+              <a className="button dark-primary" href="#projects">
+                View my projects
+              </a>
+              <a className="button dark-secondary" href="#contact">
+                Get in touch
+              </a>
+            </div>
             <a
-              key={link.label}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={link.label}
-              className="inline-block text-[1.2rem] text-text-secondary no-underline transition-all duration-200 hover:scale-110 hover:text-primary"
+              className="cv-link"
+              href="/CV File/Abdallah-Hassoun.pdf"
+              download="Abdallah-Hassoun-CV"
             >
-              <i className={link.icon} />
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                aria-hidden="true"
+              >
+                <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+              </svg>
+              Download CV
             </a>
-          ))}
+          </div>
         </div>
       </div>
     </section>
   )
 }
-
-export default Hero

@@ -15,7 +15,7 @@ The site highlights client work, production projects, engineering skills, educat
 ## Features
 
 - Responsive layout — mobile-first, adapts to all screen sizes
-- Scroll-triggered section reveal animations
+- Illustrated project cards with expandable details
 - Active navigation highlighting based on scroll position
 - Interactive contact form with inline validation (powered by Formspree)
 - Downloadable CV
@@ -30,8 +30,8 @@ The site highlights client work, production projects, engineering skills, educat
 | Language    | TypeScript (strict)                    |
 | Bundler     | Vite 8                                 |
 | Styling     | Tailwind CSS 3 + CSS custom properties |
-| Icons       | Font Awesome 6 (CDN)                   |
-| Fonts       | Sora (headings), DM Sans (body)        |
+| Icons       | Inline SVG                             |
+| Fonts       | Space Grotesk and DM Sans (local)      |
 | Deployment  | Vercel                                 |
 | Lint/Format | ESLint 9 + Prettier                    |
 
@@ -41,16 +41,24 @@ The site highlights client work, production projects, engineering skills, educat
 src/
 ├── components/
 │   ├── layout/       # Navbar, Footer
-│   ├── sections/     # Hero, About, Experience, Projects, Skills, Education, Contact
-│   └── ui/           # Button, ProjectCard, SkillPill, ScrollToTop
+│   ├── sections/     # Hero, Projects, About, Experience, Skills, Education, Contact
+│   └── ui/           # ProjectCard
 ├── data/             # Static content (navigation, skills, education, projects, contact)
-├── hooks/            # useScrollSpy, useScrollReveal, useScrolledNav
+├── hooks/            # useScrollSpy
 ├── App.tsx           # Root component
 ├── main.tsx          # Entry point
 └── index.css         # Tailwind directives, CSS custom properties, utilities
 ```
 
 Content is separated from UI in `src/data/`. Editing a project, skill, or nav link only requires changing the corresponding data file — no component edits needed.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Design system](docs/design-system.md)
+- [Content guide](docs/content-guide.md)
+- [Roadmap](docs/roadmap.md) (proposed work; not authorization to implement)
+- [Repository agent rules](AGENTS.md)
 
 ## Getting Started
 
@@ -108,7 +116,7 @@ Copy `.env.example` to `.env` and set the value. The contact form will not work 
 
 ### Deployment
 
-The project is configured for Vercel deployment. Push to the `main` branch — Vercel auto-deploys using the settings in `vercel.json`.
+The repository includes Vercel configuration in `vercel.json` (`npm run build`, output directory `dist`, framework `vite`). Live deployment settings and behavior are not verified by this repository.
 
 Manual deploy:
 
@@ -121,7 +129,7 @@ npx vercel --prod
 
 - Skip-to-content link visible on tab focus
 - Custom focus-visible indicators on all interactive elements
-- ARIA attributes on nav (`aria-current`), hamburger (`aria-expanded`), and icon links (`aria-label`)
+- ARIA attributes on nav (`aria-current`), hamburger (`aria-expanded`), and navigation (`aria-label`)
 - Semantic HTML — landmarks, headings, labeled form controls
 - `prefers-reduced-motion` fully supported — all animations disabled when detected
 - Proper color contrast throughout
@@ -129,8 +137,8 @@ npx vercel --prod
 ## Performance
 
 - Static single-page build — no client-side routing overhead
-- CSS custom properties (no reflows on theme values)
-- GPU-accelerated animations (opacity and transform only)
+- Locally served fonts and SVG illustrations
+- Mobile menu transitions respect reduced motion
 - Lightweight client-side architecture with minimal runtime overhead
 
 ## Author

@@ -1,38 +1,24 @@
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
+import { navLinks } from "../data/navigation"
 
-interface UseScrollSpyOptions {
-  sectionIds: string[]
-  threshold?: number
-}
-
-function useScrollSpy({ sectionIds, threshold = 0.4 }: UseScrollSpyOptions): string | null {
-  const [activeId, setActiveId] = useState<string | null>(null)
-
+export default function useScrollSpy() {
+  const [current, setCurrent] = useState("")
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-
-    if (elements.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
-            break
-          }
-        }
-      },
-      { threshold },
-    )
-
-    elements.forEach((el) => observer.observe(el))
-
-    return () => observer.disconnect()
-  }, [sectionIds, threshold])
-
-  return activeId
+    const sections = navLinks.map(({ href }) => document.querySelector(href))
+    function update() {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const active = atEnd
+        ? sections.at(-1)
+        : sections.findLast((section) => section && section.getBoundingClientRect().top <= 115)
+      setCurrent(active?.id ?? "")
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [])
+  return current
 }
-
-export default useScrollSpy

@@ -1,103 +1,79 @@
-import { useState, useRef, useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import { navLinks } from "../../data/navigation"
-import useScrolledNav from "../../hooks/useScrolledNav"
 import useScrollSpy from "../../hooks/useScrollSpy"
 
-const sectionIds = ["hero", "about", "experience", "projects", "skills", "education", "contact"]
+const mobile = window.matchMedia("(max-width:900px)")
 
-function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const navRef = useRef<HTMLElement>(null)
-  const scrolled = useScrolledNav()
-  const activeId = useScrollSpy({ sectionIds })
-
+export default function Navbar() {
+  const [small, setSmall] = useState(mobile.matches)
+  const [open, setOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const current = useScrollSpy()
   useEffect(() => {
-    if (!menuOpen) return
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setMenuOpen(false)
-      }
+    function reset() {
+      setSmall(mobile.matches)
+      setOpen(false)
     }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
+    mobile.addEventListener("change", reset)
+    return () => mobile.removeEventListener("change", reset)
+  }, [])
+  useEffect(() => {
+    if (!open) return
+    function outside(event: MouseEvent) {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false)
+    }
+    function escape(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMenuOpen(false)
+        setOpen(false)
+        toggle.current?.focus()
       }
     }
-
-    document.addEventListener("mousedown", handleClickOutside)
-    document.addEventListener("keydown", handleKeyDown)
+    document.addEventListener("click", outside)
+    document.addEventListener("keydown", escape)
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
-      document.removeEventListener("keydown", handleKeyDown)
+      document.removeEventListener("click", outside)
+      document.removeEventListener("keydown", escape)
     }
-  }, [menuOpen])
-
+  }, [open])
   return (
-    <nav
-      ref={navRef}
-      className={`sticky top-0 z-50 glass-bg transition-all duration-300 ${
-        scrolled ? "h-16 border-b border-border/5 shadow-sm" : "h-[72px]"
-      }`}
+    <header
+      ref={header}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
     >
-      <div className="mx-auto flex h-full max-w-[1000px] items-center justify-between px-4">
-        <a
-          href="#hero"
-          className="flex items-center gap-[0.6rem] font-heading text-[1.2rem] font-bold text-primary no-underline"
-        >
+      <div className="inner bar">
+        <a className="brand" href="#top" onClick={() => setOpen(false)}>
+          <img src="/mark.svg" alt="" />
           Abdallah Hassoun
         </a>
-
-        <ul
-          aria-hidden={!menuOpen}
-          className={`m-0 list-none p-0 transition-all duration-300 ease-smooth ${
-            menuOpen
-              ? "absolute left-0 top-16 flex w-full flex-col gap-5 bg-surface p-6 shadow-md opacity-100 translate-y-0 pointer-events-auto"
-              : "absolute left-0 top-16 flex w-full flex-col gap-5 bg-surface p-6 shadow-md opacity-0 -translate-y-2 pointer-events-none"
-          } lg:relative lg:top-0 lg:flex lg:w-auto lg:flex-row lg:gap-8 lg:bg-transparent lg:p-0 lg:shadow-none lg:opacity-100 lg:translate-y-0 lg:pointer-events-auto`}
+        <button
+          hidden={!small}
+          id="toggle"
+          ref={toggle}
+          aria-controls="navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          {navLinks.map((link) => {
-            const isActive = activeId === link.href.replace("#", "")
-            return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  tabIndex={menuOpen ? undefined : -1}
-                  className={`text-[0.95rem] no-underline transition-all duration-200 hover:text-primary hover:tracking-wide ${
-                    isActive ? "font-semibold text-primary" : "text-text-primary"
-                  }`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <button
-            className="flex cursor-pointer flex-col gap-[5px] border-none bg-transparent p-0 lg:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <span
-              className={`block h-[2px] w-6 rounded-sm bg-text-primary transition-all duration-300 ease-smooth ${menuOpen ? "translate-y-[7px] rotate-45" : ""}`}
-            />
-            <span
-              className={`block h-[2px] w-6 rounded-sm bg-text-primary transition-all duration-300 ease-smooth ${menuOpen ? "opacity-0" : ""}`}
-            />
-            <span
-              className={`block h-[2px] w-6 rounded-sm bg-text-primary transition-all duration-300 ease-smooth ${menuOpen ? "-translate-y-[7px] -rotate-45" : ""}`}
-            />
-          </button>
+          Menu
+          <span />
+        </button>
+        <div className="nav-shell" data-open={!small || open}>
+          <nav id="navigation" aria-label="Main" inert={small && !open}>
+            {navLinks.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                aria-current={current === href.slice(1) ? "location" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
-    </nav>
+    </header>
   )
 }
-
-export default Navbar

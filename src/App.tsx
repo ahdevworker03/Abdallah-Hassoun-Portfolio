@@ -7,33 +7,30 @@ import Skills from "./components/sections/Skills"
 import Education from "./components/sections/Education"
 import Contact from "./components/sections/Contact"
 import Footer from "./components/layout/Footer"
-import ScrollToTop from "./components/ui/ScrollToTop"
-import useScrollReveal from "./hooks/useScrollReveal"
 
-function App() {
-  useScrollReveal()
+export default function App() {
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:no-underline focus:shadow-lg"
-      >
-        Skip to main content
+      <a className="skip" href="#main-content">
+        Skip to content
       </a>
       <Navbar />
       <main id="main-content">
         <Hero />
-        <About />
-        <Experience />
         <Projects />
-        <Skills />
-        <Education />
+        <div className="inner story">
+          <About />
+          <Experience />
+        </div>
+        <div className="light">
+          <div className="inner">
+            <Skills />
+            <Education />
+          </div>
+        </div>
         <Contact />
       </main>
       <Footer />
-      <ScrollToTop />
     </>
   )
 }
-
-export default App
