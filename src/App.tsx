@@ -7,8 +7,14 @@ import Skills from "./components/sections/Skills"
 import Education from "./components/sections/Education"
 import Contact from "./components/sections/Contact"
 import Footer from "./components/layout/Footer"
+import ScrollToTop from "./components/ui/ScrollToTop"
+import useSmoothScroll from "./hooks/useSmoothScroll"
+import useScrollReveal from "./hooks/useScrollReveal"
 
 export default function App() {
+  useSmoothScroll()
+  useScrollReveal()
+
   return (
     <>
       <a className="skip" href="#main-content">
@@ -31,6 +37,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ScrollToTop />
     </>
   )
 }

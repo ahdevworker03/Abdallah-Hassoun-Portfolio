@@ -2,13 +2,22 @@ export default function Hero() {
   return (
     <section className="hero" id="hero">
       <div className="inner">
-        <img className="emblem" src="/emblem.svg" width="280" height="150" alt="" />
-        <p className="role">Software Developer</p>
-        <h1>Abdallah Hassoun</h1>
+        <div className="hero-identity">
+          <img
+            className="emblem"
+            src="/emblem.svg"
+            width="280"
+            height="150"
+            alt=""
+            aria-hidden="true"
+          />
+          <p className="role">Software &amp; Automation</p>
+          <h1>Abdallah Hassoun</h1>
+        </div>
         <div className="hero-information">
           <p className="lead">
-            I turn business workflows into maintainable software products, from full-stack
-            applications and automation systems to testing and deployment.
+            I work with businesses to understand their needs, identify improvement opportunities and
+            build suitable technology solutions.
           </p>
           <div>
             <div className="actions">
