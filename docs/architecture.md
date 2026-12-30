@@ -10,7 +10,7 @@ The portfolio is a static, single-page React application built with TypeScript, 
 - `src/components/sections/` contains the page sections, in order of appearance — Hero, Projects, About, Experience, Skills, Education, and Contact.
 - `src/components/ui/` contains `ProjectCard` (branded cover artwork plus an animated accessible disclosure) and `ScrollToTop` (circular progress ring and return-to-top control).
 - `src/data/` contains typed navigation, skills, project, education, and contact data. Some section copy remains directly in section components.
-- `src/hooks/` contains `useScrollSpy` (active navigation anchor), `useTheme` (light/dark state with system-preference sync and `localStorage` persistence), `useSmoothScroll` (cancellable eased anchor navigation), and `useScrollReveal` (reduced-motion-aware `IntersectionObserver` reveals).
+- `src/hooks/` contains `useScrollSpy` (active navigation anchor), `useTheme` (light/dark state with system-preference sync and `localStorage` persistence), `useSmoothScroll` (synchronous focus/hash anchor navigation with eased scrolling cancellable by pointer or manual scroll/focus keys), and `useScrollReveal` (reduced-motion-aware `IntersectionObserver` reveals using CSS `translate` with post-transition class cleanup).
 - `src/index.css` provides Tailwind directives, self-hosted `@font-face` rules, light/dark CSS custom properties, responsive rules (including phone-only centering), and component styling.
 - `public/` contains static assets (`mark.svg`, `emblem.svg`, `images/` branded project covers, `fonts/`, `og-image.png`), the local CV (`CV File/Abdallah-Hassoun.pdf`), and `404.html`.
 
