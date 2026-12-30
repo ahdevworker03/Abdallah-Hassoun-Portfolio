@@ -18,7 +18,7 @@ The portfolio is a static, single-page React application built with TypeScript, 
 
 `App` renders the portfolio sections. The sticky navbar tracks the active anchor with `useScrollSpy`. The mobile menu uses local state and makes closed navigation inert. Contact form values, validation, and submission state are local to Contact; when configured, the form posts to Formspree using `VITE_FORMSPREE_ENDPOINT`. Without the variable, the UI reports that configuration is missing. There is no server-side form handling in this repository.
 
-The [design system](design-system.md) uses alternating forest and ivory sections. Tailwind provides utilities and font stacks. CSS custom properties in `src/index.css` define the palette and spacing. Mobile menu transitions and smooth scrolling respect reduced motion. The implementation retains Formspree, the local CV download and full professional content, including additional project details and repository links.
+The [design system](design-system.md) uses alternating forest and ivory sections. Tailwind provides utilities and font stacks. CSS custom properties in `src/index.css` define the palette and spacing. Mobile menu transitions and smooth scrolling respect reduced motion. The implementation retains Formspree, the local CV download and full professional content, including additional project details. Private source repositories are identified with plain-text labels. The public GitHub profile and the live Markab site remain linked.
 
 ## Tooling and deployment configuration
 
