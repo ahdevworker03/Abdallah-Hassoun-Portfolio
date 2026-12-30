@@ -1,42 +1,79 @@
+export type ProjectCoverVariant = "markab" | "outreach" | "content"
+
 export interface Project {
+  id: string
+  coverVariant: ProjectCoverVariant
+  type: string
   title: string
+  summary: string
   description: string
   tech: string[]
-  additionalTech: string[]
   liveUrl?: string
+  liveLabel?: string
   cover: string
-  summary: string
+  coverWidth?: number
+  coverHeight?: number
 }
+
 export const projects: Project[] = [
   {
-    cover: "/markab.svg",
-    summary:
-      "Vehicle rental teams can track bookings, payments and maintenance alongside each vehicle’s rental history.",
+    id: "markab",
+    coverVariant: "markab",
+    type: "Business management software",
+    cover: "/images/markab-logo.png",
     title: "Markab — مَركب",
+    summary:
+      "A vehicle rental management platform designed to help rental businesses organize their daily operations, manage their fleets and maintain visibility over rentals, payments and maintenance.",
     description:
-      "Production-ready multi-tenant vehicle rental SaaS for rental lifecycle operations, payments, maintenance, expenses, tasks, dashboards, and reports. Built with organization-level tenant isolation, role-based access, and a contract-first OpenAPI architecture, with automated regression testing and deployment work.",
-    tech: ["React", "TypeScript", "Express", "PostgreSQL"],
-    additionalTech: ["Node.js", "Prisma", "OpenAPI", "Docker"],
+      "Markab brings vehicle records, customers, bookings, payments, expenses and operational tasks into one system. Rental teams can manage the complete rental lifecycle and access the information they need to coordinate their work and make informed decisions.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "OpenAPI",
+      "Docker",
+    ],
     liveUrl: "https://markab-lb.com",
+    liveLabel: "Visit Markab ↗",
   },
   {
-    cover: "/outreach.svg",
-    summary:
-      "A client can import contacts, run WhatsApp campaigns and manage replies in one place.",
+    id: "outreach",
+    coverVariant: "outreach",
+    type: "Business automation · Client project",
+    cover: "/images/outreach-cover.png",
+    coverWidth: 1808,
+    coverHeight: 870,
     title: "WhatsApp Outreach Dashboard",
+    summary:
+      "A custom solution developed to help a business organize customer outreach, manage conversations and automate repetitive follow-ups through WhatsApp.",
     description:
-      "A deployed client dashboard for WhatsApp campaigns, contact management, conversations, and automated follow-ups using the official Meta WhatsApp Cloud API.",
-    tech: ["React", "Node.js", "PostgreSQL", "Webhooks"],
-    additionalTech: ["TypeScript", "Express", "Prisma", "Meta WhatsApp Cloud API", "Linux VPS"],
+      "The dashboard centralizes contact imports, messaging campaigns and incoming replies. Scheduled follow-ups reduce the need for manual intervention, while automated follow-ups stop when a customer replies, allowing human conversations to take priority.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+      "WhatsApp Cloud API",
+      "Webhooks",
+    ],
   },
   {
-    cover: "/studio.svg",
+    id: "content",
+    coverVariant: "content",
+    type: "Content production · Personal project",
+    cover: "/images/content-os-cover.png",
+    coverWidth: 1808,
+    coverHeight: 870,
+    title: "Content OS",
     summary:
-      "I built a studio to edit and preview social media carousels before exporting them for publication.",
-    title: "Content OS — AI-Assisted Content Production & Rendering System",
+      "An AI-assisted content production system designed to organize the process of creating, reviewing and publishing digital content.",
     description:
-      "An AI-assisted content production system with structured workflows, reusable renderer models and layouts, and a React/TypeScript Studio for reviewing and editing carousel output. Includes deterministic PNG, PDF, and ZIP exports through an automated Playwright capture pipeline with render-integrity checks.",
-    tech: ["React", "TypeScript", "Vite", "Playwright"],
-    additionalTech: ["JSON-based Content Workflows"],
+      "Content OS connects content planning, writing, design and export through structured workflows. Its visual Studio allows me to edit and preview social media carousels, maintain consistent presentation and export publication-ready assets.",
+    tech: ["React", "TypeScript", "Vite", "Playwright", "JSON", "AI-assisted workflows"],
   },
 ]

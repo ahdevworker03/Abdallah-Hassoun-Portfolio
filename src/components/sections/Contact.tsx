@@ -100,21 +100,31 @@ function Contact() {
   function error(field: keyof FormData) {
     return (
       errors[field] && (
-        <span id={field + "-error"} className="block font-bold" role="alert">
+        <span id={field + "-error"} className="field-error" role="alert">
           {errors[field]}
         </span>
       )
     )
   }
+
   return (
     <section id="contact" className="inner split">
       <div>
-        <h2>Get in touch</h2>
-        <p>Have a project in mind or a role to discuss? Tell me what you’re working on.</p>
+        <h2>Let&apos;s connect</h2>
+        <p>
+          Have a business challenge, a product idea or a professional opportunity you&apos;d like to
+          discuss? I&apos;d be happy to hear from you.
+        </p>
         <address>
-          {contactDetails.map(({ label, url, value }) =>
+          {contactDetails.map(({ label, url, value, external, ariaLabel }) =>
             url ? (
-              <a key={label} href={url}>
+              <a
+                key={label}
+                href={url}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                aria-label={ariaLabel}
+              >
                 {value}
               </a>
             ) : (
@@ -127,12 +137,17 @@ function Contact() {
         <div className="fields">
           <label htmlFor="name">
             Name
-            <input {...fieldProps("name")} autoComplete="name" />
+            <input {...fieldProps("name")} autoComplete="name" placeholder="Your name" />
             {error("name")}
           </label>
           <label htmlFor="email">
             Email
-            <input {...fieldProps("email")} type="email" autoComplete="email" />
+            <input
+              {...fieldProps("email")}
+              type="email"
+              autoComplete="email"
+              placeholder="Your email address"
+            />
             {error("email")}
           </label>
         </div>
@@ -141,7 +156,7 @@ function Contact() {
           <textarea
             {...fieldProps("message")}
             rows={5}
-            placeholder="What would you like to discuss?"
+            placeholder="Tell me what you would like to discuss."
           />
           {error("message")}
         </label>
@@ -151,6 +166,18 @@ function Contact() {
           disabled={status === "loading" || FORMSPREE_MISSING}
         >
           {status === "loading" ? "Sending..." : "Send Message"}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3" />
+          </svg>
         </button>
         {FORMSPREE_MISSING && (
           <p className="hint" role="alert">
@@ -162,9 +189,11 @@ function Contact() {
             Something went wrong. Please try again or email me directly.
           </p>
         )}
-        <p className="hint" role="status">
-          {status === "success" ? "Message sent! I'll get back to you soon." : ""}
-        </p>
+        {status === "success" && (
+          <p className="hint" role="status">
+            Message sent! I&apos;ll get back to you soon.
+          </p>
+        )}
       </form>
     </section>
   )

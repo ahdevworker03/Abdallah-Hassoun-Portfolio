@@ -4,16 +4,19 @@ export default function About() {
       <h2>About me</h2>
       <div className="prose">
         <p>
-          I'm a Software Developer with hands-on paid client experience and production product
-          experience, including a client system and a multi-tenant SaaS product. I work from
-          requirements to deployment, turning business workflows into maintainable software across
-          React and TypeScript, Node.js and Express, APIs, and PostgreSQL with Prisma.
+          I&apos;m Abdallah Hassoun, a software developer interested in business operations,
+          automation and digital product development.
         </p>
         <p>
-          My work spans REST APIs, automation, testing, and Linux/cloud deployment. I focus on
-          practical problem-solving and maintainability, using AI-assisted development as part of an
-          engineering workflow alongside manual and automated verification.
+          I approach software development by understanding how a business works, identifying where
+          improvements can be made and choosing solutions that fit its actual needs.
         </p>
+        <p>
+          My experience includes delivering custom software for a client, building my own software
+          product and developing automation systems. I work across the development process, from
+          understanding requirements to implementation, testing and deployment.
+        </p>
+        <p>I value simplicity, maintainability and practical solutions that address real problems.</p>
       </div>
     </section>
   )
