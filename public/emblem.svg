@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="emblem" viewBox="0 0 280 150" aria-hidden="true">
+<defs>
+<linearGradient id="face" x2=".85" y2="1"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#cbc9a9"/></linearGradient>
+<linearGradient id="fold" x2=".2" y2="1"><stop stop-color="#96b89c"/><stop offset="1" stop-color="#49745e"/></linearGradient>
+<linearGradient id="edge" x2=".7" y2=".8"><stop stop-color="#2c5842"/><stop offset="1" stop-color="#0e2b21"/></linearGradient>
+</defs>
+<g stroke="#e9e2d1" fill="none" opacity=".28" stroke-width=".8">
+<circle cx="140" cy="75" r="70"/><path d="M10 119H270M140 0V150M42 38H238M65 135L140 6L215 135" stroke-dasharray="2 4"/>
+<path d="M24 115v8m-4-4h8m228-4v8m-4-4h8"/>
+</g>
+<path d="M133 19L152 27 204 119 179 119Z" fill="url(#fold)"/>
+<path d="M133 19L179 119 155 107 122 48Z" fill="url(#edge)"/>
+<path d="M133 19L109 30 60 119H91Z" fill="url(#face)"/>
+<path d="M91 119L133 19 134 63 111 106Z" fill="url(#fold)"/>
+<path d="M100 99L166 80 181 91 115 111Z" fill="url(#face)"/>
+<path d="M115 111L181 91 181 101 115 121Z" fill="url(#edge)"/>
+<path d="M100 99L115 111V121L100 110Z" fill="#aec5a8"/>
+<circle cx="197" cy="64" r="7" fill="#e9e2d1"/>
+</svg>

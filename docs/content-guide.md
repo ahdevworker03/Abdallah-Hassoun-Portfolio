@@ -13,7 +13,7 @@ Typed shared content lives in `src/data/`: navigation, skills, projects, educati
 
 ## Assets
 
-Static files served directly by Vite belong under `public/`. Existing assets include the profile image, favicons, Open Graph image, custom 404 page, and `CV File/Abdallah Hassoun.pdf`. Keep filenames and paths aligned with references in `index.html` and components. Update the CV and image files only with owner-provided approved material; do not expose private records or credentials.
+Static files served directly by Vite belong under `public/`. Existing assets include the brand mark, hero emblem, project illustrations, licensed fonts, Open Graph image, custom 404 page, and `CV File/Abdallah-Hassoun.pdf`. Keep filenames and paths aligned with references in `index.html` and components. Update the CV and image files only with owner-provided approved material; do not expose private records or credentials.
 
 ## Accurate professional claims
 

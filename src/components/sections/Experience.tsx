@@ -20,50 +20,31 @@ const experience = {
   ],
 }
 
-function Experience() {
+export default function Experience() {
   return (
-    <section id="experience" className="reveal bg-background py-20">
-      <div className="mx-auto max-w-container px-4 md:px-8">
-        <h2 className="mb-10 font-heading text-3xl font-semibold leading-tight text-text-primary md:text-4xl">
-          Experience
-        </h2>
-        <article className="rounded-2xl border border-border bg-surface p-6 shadow-sm md:p-8">
-          <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-            <div>
-              <h3 className="font-heading text-lg font-semibold leading-relaxed text-text-primary">
-                {experience.title}
-              </h3>
-              <p className="text-sm text-text-secondary">{experience.date}</p>
-            </div>
-            <a
-              href={experience.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-accent no-underline hover:text-primary"
-            >
-              <i className="fa-brands fa-github" aria-hidden="true" />
-              GitHub
-            </a>
-          </div>
-          <ul className="mb-6 list-disc space-y-3 pl-5 text-sm leading-relaxed text-text-secondary">
-            {experience.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-          <ul className="flex flex-wrap gap-2" aria-label="Technologies used">
-            {experience.tech.map((technology) => (
-              <li
-                key={technology}
-                className="rounded-lg bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent"
-              >
-                {technology}
-              </li>
-            ))}
-          </ul>
-        </article>
+    <section id="experience" className="split">
+      <h2>Experience</h2>
+      <div className="prose">
+        <div className="meta">{experience.date}</div>
+        <h3>{experience.title}</h3>
+        {experience.highlights.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+        <p>{experience.tech.join(", ")}</p>
+        <div className="flex flex-wrap gap-x-4">
+          <a className="story-link" href="#projects">
+            View selected projects
+          </a>
+          <a
+            className="story-link"
+            href={experience.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
       </div>
     </section>
   )
 }
-
-export default Experience
